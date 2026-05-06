@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>DPWH Budget Dashboard</title>
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <h1>DPWH Budget Dashboard</h1>
+        <p>FY2026 PDF source rows, Excel source rows, and merged project rows.</p>
+      </div>
+      <div class="totals" id="totals"></div>
+    </header>
+
+    <main>
+      <section class="toolbar" aria-label="Data source">
+        <div class="tabs" role="tablist">
+          <button class="tab active" data-source="pdf" type="button">PDF source</button>
+          <button class="tab" data-source="excel" type="button">Excel source</button>
+          <button class="tab" data-source="merged" type="button">Merged rows</button>
+        </div>
+        <button id="exportBtn" class="secondary" type="button">Export CSV</button>
+      </section>
+
+      <section class="filters" aria-label="Shared filters">
+        <label class="search">
+          <span>Search</span>
+          <input id="q" type="search" placeholder="Search project, district, office">
+        </label>
+        <label>
+          <span>Min amount ('000 PHP)</span>
+          <input id="min_amount" type="number" min="0" step="1">
+        </label>
+        <label>
+          <span>Max amount ('000 PHP)</span>
+          <input id="max_amount" type="number" min="0" step="1">
+        </label>
+        <label>
+          <span>Rows</span>
+          <select id="limit">
+            <option>50</option>
+            <option selected>100</option>
+            <option>250</option>
+            <option>500</option>
+          </select>
+        </label>
+      </section>
+
+      <section class="filters source-filters pdf-filters">
+        <label><span>Region</span><select id="pdf_region"><option value="">All</option></select></label>
+        <label><span>District</span><input id="pdf_district" type="search" placeholder="Allocation district"></label>
+        <label><span>Program 2</span><select id="pdf_program2"><option value="">All</option></select></label>
+        <label><span>Program 3</span><select id="pdf_program3"><option value="">All</option></select></label>
+        <label><span>Program 4</span><input id="pdf_program4" type="search" placeholder="Program 4"></label>
+        <label><span>Implemented by</span><input id="pdf_implemented_by" type="search" placeholder="Office"></label>
+      </section>
+
+      <section class="filters source-filters excel-filters hidden">
+        <label><span>UACS_REG_ID</span><select id="excel_region_id"><option value="">All</option></select></label>
+        <label><span>UACS_OPER_DSC</span><input id="excel_operating_unit" type="search" placeholder="Operating unit"></label>
+        <label><span>UACS_DIV_DSC</span><input id="excel_division" type="search" placeholder="Division"></label>
+        <label><span>UACS_OBJ_DSC</span><select id="excel_object"><option value="">All</option></select></label>
+        <label><span>UACS_FUNDSUBCAT_DSC</span><select id="excel_fund"><option value="">All</option></select></label>
+      </section>
+
+      <section class="filters source-filters merged-filters hidden">
+        <label><span>Status</span><select id="merged_status"><option value="">All</option></select></label>
+        <label><span>Confidence</span><select id="merged_bucket"><option value="">All</option></select></label>
+        <label><span>Min score</span><input id="merged_min_score" type="number" min="0" max="1" step="0.01" placeholder="0.72"></label>
+        <label><span>PDF region</span><select id="merged_pdf_region"><option value="">All</option></select></label>
+        <label><span>Excel UACS_REG_ID</span><select id="merged_excel_region_id"><option value="">All</option></select></label>
+        <label><span>PDF district</span><input id="merged_district" type="search" placeholder="District"></label>
+        <label><span>PDF office</span><input id="merged_pdf_office" type="search" placeholder="Implemented by"></label>
+        <label><span>Excel office</span><input id="merged_excel_office" type="search" placeholder="UACS_OPER_DSC"></label>
+      </section>
+
+      <section class="resultbar">
+        <div id="status">Loading...</div>
+        <div class="pager">
+          <button id="prevBtn" type="button">Previous</button>
+          <span id="pageInfo"></span>
+          <button id="nextBtn" type="button">Next</button>
+        </div>
+      </section>
+
+      <section class="table-wrap">
+        <table>
+          <thead id="thead"></thead>
+          <tbody id="tbody"></tbody>
+        </table>
+      </section>
+    </main>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
